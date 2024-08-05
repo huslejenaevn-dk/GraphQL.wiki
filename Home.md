@@ -13,8 +13,8 @@ https://gql.huslejenaevn.dk
 
 For testing purposes you can use a GraphQL client such as:
 
-https://eat.bananacakepop.com/
-https://cloud.hasura.io/public/graphiql/
-https://altairgraphql.dev/
+* https://eat.bananacakepop.com/
+* https://cloud.hasura.io/public/graphiql/
+* https://altairgraphql.dev/
 
 The API key must be provided as a HTTP Header named: "X-API-KEY".
