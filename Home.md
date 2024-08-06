@@ -19,21 +19,21 @@ For testing purposes you can use a GraphQL client such as:
 
 The API key must be provided as a HTTP Header named: "X-API-KEY".
 
-# Example
+# Getting started
 For a generic introduction to querying data with GraphQL we recommend to read:
 
 * https://graphql.org/learn/
 
 The most simple query object in huslejenaevn.dk is the municipality query object. It returns a list of municipalities which is of type `Municipality` with two fields, `municipalityCode` and `name`.
 
-Using a API client, such as Postman or Insomnia, the list of municipalities can be queried like:
+Using an API client, such as [Postman](https://www.postman.com/) or [Insomnia](https://insomnia.rest/), the list of municipalities can be queried like this (remember to provide a valid API key as the HTTP header, X-API-KEY):
 
 ```GraphQL
 query {
-	municipalities {
-		municipalityCode
-		name
-	}
+  municipalities{
+    municipalityCode
+    name
+  }
 }
 ```
 
@@ -41,20 +41,87 @@ It will return JSON such as:
 
 ```JSON
 {
-	"data": {
-		"municipalities": [
-			{
-				"municipalityCode": "0510",
-				"name": "Haderslev Kommune"
-			},
-			...
-			...
-			...
-			{
-				"municipalityCode": "0360",
-				"name": "Lolland Kommune"
-			}
-		]
-	}
+  "data": {
+    "municipalities": [
+      {
+        "municipalityCode": "0510",
+        "name": "Haderslev Kommune"
+      },
+      ...
+      {
+        "municipalityCode": "0360",
+        "name": "Lolland Kommune"
+      }
+    ]
+  }
+}		
+```
+
+For filtering and sorting data, GraphQL API for huslejenaevn.dk uses Input types in order to group a set of arguments together, and then be used as an argument to another field.
+
+As an example, if the list of municipalities should be filtered to only municipalities with letters "Ka" in the name, it can be queried like this:
+
+```GraphQL
+query {
+  municipalities (where: {name: {contains: "Ka"}}) {
+    municipalityCode
+    name
+  }
 }
 ```
+
+Which returns:
+
+```JSON
+{
+  "data": {
+    "municipalities": [
+      {
+        "municipalityCode": "0326",
+        "name": "Kalundborg Kommune"
+      },
+      {
+        "municipalityCode": "0746",
+        "name": "Skanderborg Kommune"
+      },
+      {
+        "municipalityCode": "0756",
+        "name": "Ikast-Brande Kommune"
+      }
+    ]
+  }
+}
+```
+
+`where` and `order` arguments are usually available for all types and fields. It is also possible to use `and` and `or` with multiple arguments such as:
+
+```GraphQL
+query {
+  municipalities(where: { or: { municipalityCode: {contains: "03"}, name: {contains: "La"} } }) {
+    municipalityCode
+    name
+  }
+}
+```
+Which returns:
+
+```JSON
+{
+  "data": {
+    "municipalities": [
+      {
+        "municipalityCode": "0330",
+        "name": "Slagelse Kommune"
+      },
+      {
+        "municipalityCode": "0360",
+        "name": "Lolland Kommune"
+      }
+    ]
+  }
+}
+```
+
+This hopefully provides an overall understanding of the GraphQL API for huslejenaevn.dk.
+
+Read more about querying the GraphQL API for huslejenaevn.dk on the [[Queries|Queries]] page.
