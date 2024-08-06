@@ -18,3 +18,43 @@ For testing purposes you can use a GraphQL client such as:
 * https://altairgraphql.dev/
 
 The API key must be provided as a HTTP Header named: "X-API-KEY".
+
+# Example
+For a generic introduction to querying data with GraphQL we recommend to read:
+
+* https://graphql.org/learn/
+
+The most simple query object in huslejenaevn.dk is the municipality query object. It returns a list of municipalities which is of type `Municipality` with two fields, `municipalityCode` and `name`.
+
+Using a API client, such as Postman or Insomnia, the list of municipalities can be queried like:
+
+```GraphQL
+query {
+	municipalities {
+		municipalityCode
+		name
+	}
+}
+```
+
+It will return JSON such as:
+
+```JSON
+{
+	"data": {
+		"municipalities": [
+			{
+				"municipalityCode": "0510",
+				"name": "Haderslev Kommune"
+			},
+			...
+			...
+			...
+			{
+				"municipalityCode": "0360",
+				"name": "Lolland Kommune"
+			}
+		]
+	}
+}
+```
