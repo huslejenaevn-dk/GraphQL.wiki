@@ -10,7 +10,7 @@ The GraphQL API endpoint exposes six query objects:
 | laws | Information about specific laws which are applicable for decisions made by municipal boards. |
 | municipalities | Information about specific municipalities of Denmark. |
 
-We highly recommend to use the paged objects for addresses and decisions to improve performance and limit size of responses (payload).
+It is highly recommended to use the paged query objects for addresses and decisions to improve performance and limit size of responses (payload).
 
 # Addresses
 
