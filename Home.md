@@ -3,7 +3,7 @@
 
 # Huslejenaevn.dk and GraphQL API
 
-Huslejenaevn.dk uses GraphQL as a query language for the API exposing resources in regards to published decisions (da: _offentliggjorte afgørelser_) made by the Rent boards (da: _huslejenævn_) and Resident complaints boards (_beboerklagenævn_) in the municipalities of Denmark.
+Huslejenaevn.dk uses [GraphQL](https://graphql.org/) as a query language for the API exposing resources in regards to published decisions (da: _offentliggjorte afgørelser_) made by the Rent boards (da: _huslejenævn_) and Resident complaints boards (_beboerklagenævn_) in the municipalities of Denmark.
 
 Anyone can request access to these resources as they are publicly available but it requires obtaining an API key. Please contact naevn@sbst.dk for obtaining such an API key. You will need to provide contact information and your purpose of access to these resources.
 
