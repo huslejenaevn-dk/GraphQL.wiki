@@ -17,7 +17,7 @@ For testing purposes you can use a GraphQL client such as:
 * https://cloud.hasura.io/public/graphiql/
 * https://altairgraphql.dev/
 
-The API key must be provided as a HTTP Header named: "X-API-KEY".
+The API key must be provided as a custom HTTP Header named: "X-API-KEY".
 
 # Getting started
 For a generic introduction to querying data with GraphQL we recommend to read:
@@ -26,7 +26,7 @@ For a generic introduction to querying data with GraphQL we recommend to read:
 
 The most simple query object in huslejenaevn.dk is the municipality query object. It returns a list of municipalities which is of type `Municipality` with two fields, `municipalityCode` and `name`.
 
-Using an API client, such as [Postman](https://www.postman.com/) or [Insomnia](https://insomnia.rest/), the list of municipalities can be queried like this (remember to provide a valid API key as the HTTP header, X-API-KEY):
+Using an API client, such as [Postman](https://www.postman.com/) or [Insomnia](https://insomnia.rest/), the list of municipalities can be queried like this (remember to provide a valid API key as the custom HTTP header, "X-API-KEY"):
 
 ```GraphQL
 query {
