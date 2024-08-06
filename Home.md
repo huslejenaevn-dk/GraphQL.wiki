@@ -97,7 +97,11 @@ Which returns:
 
 ```GraphQL
 query {
-  municipalities(where: { or: { municipalityCode: {contains: "03"}, name: {contains: "La"} } }) {
+  municipalities(
+    where: {
+      or: { municipalityCode: { contains: "03" }, name: { contains: "La" } }
+    }
+  ) {
     municipalityCode
     name
   }
