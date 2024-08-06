@@ -124,4 +124,4 @@ Which returns:
 
 This hopefully provides an overall understanding of the GraphQL API for huslejenaevn.dk.
 
-Read more about querying the GraphQL API for huslejenaevn.dk on the [[Best Practices|Best Practices]] and [[Queries|Queries]] page.
+Read more about querying the GraphQL API for huslejenaevn.dk on the [[Best Practices|Best Practices]] and [[Queries|Queries]] pages.
