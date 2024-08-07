@@ -308,6 +308,6 @@ Which could returns:
 }
 ```
 
-Sorting can be done ascending (ASC) and descending (DESC).
+Sorting can be done ascending (`ASC`) and descending (`DESC`).
 
 Sorting can be combined with pagination and filtering as well.
