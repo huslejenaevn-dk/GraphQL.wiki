@@ -1,5 +1,5 @@
 # HTTP
-The GraphQL API for huslejenaevn.dk is served over HTTPS via a single endpoint which expresses the full set of capabilities of the service. This makes it easy to use tools such as [GraphiQL](https://github.com/graphql/graphiql).
+The GraphQL API for huslejenaevn.dk is served over HTTPS via a single endpoint which expresses the full set of capabilities of the service. This makes it easy to use tools such as [GraphiQL](https://github.com/graphql/graphiql), [Strawberry Shake](https://chillicream.com/docs/strawberryshake) and others.
 
 # JSON
 The GraphQL API for huslejenaevn.dk respond using JSON.
