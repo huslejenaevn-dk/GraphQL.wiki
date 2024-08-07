@@ -130,7 +130,7 @@ Which could returns:
 }
 ```
 
-This is a very efficient way to traverse through large sets of data.
+This is a very efficient way to traverse through large sets of data. Pagination can be combined with both filtering and sorting.
 
 # Filtering
 An example of a query for addresses where `streetName` should be filtrered to the fictional: "Korsbæk Ødevej" looks like this:
@@ -204,6 +204,8 @@ Which could return:
   }
 }
 ```
+
+Filtering can be combined with pagination and sorting as well.
 
 # Sorting
 An example of a query for addresses where results should be sorted by `postalNumber` descendingly looks like this:
@@ -307,3 +309,5 @@ Which could returns:
 ```
 
 Sorting can be done ascending (ASC) and descending (DESC).
+
+Sorting can be combined with pagination and filtering as well.
