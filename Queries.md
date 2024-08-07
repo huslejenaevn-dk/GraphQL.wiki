@@ -306,4 +306,4 @@ Which could returns:
 }
 ```
 
-Sorting can done ascending (ASC) and descending (DESC).
+Sorting can be done ascending (ASC) and descending (DESC).
