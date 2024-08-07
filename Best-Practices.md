@@ -11,4 +11,4 @@ The GraphQL API for huslejenaevn.dk is not versioned and only returns the data t
 The GraphQL API for huslejenaevn.dk applies that every field is nullable by default.
 
 # Pagination
-The GraphQL API for huslejenaevn.dk exposes specific query object used for paging. See [[Queries]].
+The GraphQL API for huslejenaevn.dk exposes specific query object used for paging based on the Connection Pattern. See [[Queries]].
