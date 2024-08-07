@@ -40,10 +40,100 @@ It is highly recommended to use the paged query objects for addresses and decisi
 `municipalities` provides information about municipalities of Denmark. Decisions are made by the Rent boards (da: huslejenævn) and Resident complaints boards (beboerklagenævn) boards in the municipalities of Denmark.
 
 # Pagination
+Pagination solves the problem of having very large sets of data passed once by giving the client the ability to fetch a set in smaller chunks.
 
+GraphQL API on huslejenaevn.dk uses the Connection Pattern to solve this. Connections are a standardized way to expose pagination to clients.
+
+Addresses and Decisions are provided in paged query objects named `pagedAddresses` and `pagedDecisions`. An example of a query of paged adresses skipping the first 15 and taking only 1 address looks like this:
+
+```GraphQL
+query {
+  pagedAddresses(skip: 15, take: 1) {
+    items {
+      bfeIdentifierForPieceOfLand
+      bfeIdentifierForUnit
+      designation
+      district
+      floorIdentifier
+      id
+      municipalityCode
+      municipalityName
+      postalNumber
+      streetBuildingIdentifier
+      streetName
+      suiteIdentifier
+      supplementaryName
+      rent {
+        categoryOfRent
+        dateOfRentDetermination
+        declarationOfRent
+        grossArea
+        methodOfRentDetermination
+        rent
+      }
+      coordinates {
+        x
+        y
+      }
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+    }
+    totalCount
+  }
+}
+```
+
+Which could returns:
+
+```JSON
+{
+  "data": {
+    "pagedAddresses": {
+      "items": [
+        {
+          "bfeIdentifierForPieceOfLand": 8721499,
+          "bfeIdentifierForUnit": null,
+          "designation": "Korsbæk Ødevej 15, st. tv, 8000 Aarhus C",
+          "district": "Aarhus C",
+          "floorIdentifier": "st",
+          "id": "4572971a-4260-4693-ba73-50bea1c9425a",
+          "municipalityCode": "0751",
+          "municipalityName": "Aarhus Kommune",
+          "postalNumber": 8000,
+          "streetBuildingIdentifier": "15",
+          "streetName": "Korsbæk Ødevej",
+          "suiteIdentifier": "tv",
+          "supplementaryName": "",
+          "rent": {
+            "categoryOfRent": "MONTHLY_RENT",
+            "dateOfRentDetermination": "2016-11-11T10:57:13.004+01:00",
+            "declarationOfRent": "TENANCY_SPECIFIC_RENT",
+            "grossArea": 45,
+            "methodOfRentDetermination": "BASED_ON_COMPARABLE_RENTS",
+            "rent": 7863
+          },
+          "coordinates": {
+            "x": 10.187227249145508,
+            "y": 56.14365768432617
+          }
+        }
+      ],
+      "pageInfo": {
+        "hasNextPage": true,
+        "hasPreviousPage": true
+      },
+      "totalCount": 3735
+    }
+  }
+}
+```
+
+This is a very efficient way to traverse through large sets of data.
 
 # Filtering
-A example of a query for addresses where `streetName` should be filtrered to the fictional: "Korsbæk Ødevej":
+An example of a query for addresses where `streetName` should be filtrered to the fictional: "Korsbæk Ødevej" looks like this:
 
 ```GraphQL
 query {
@@ -116,3 +206,13 @@ Which could return:
 ```
 
 # Sorting
+
+```GraphQL
+
+```
+
+Which could returns:
+
+```JSON
+
+```
