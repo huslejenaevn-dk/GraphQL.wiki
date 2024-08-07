@@ -205,6 +205,85 @@ Which could return:
 }
 ```
 
+When filtering, it is also possible to use `and` and `or` with multiple arguments like this:
+
+```GraphQL
+query {
+  addresses(
+    where: {
+      or: [
+        { bfeIdentifierForPieceOfLand: { eq: 7887348 } }
+        { bfeIdentifierForUnit: { eq: 7887348 } }
+      ]
+    }
+  ) {
+    bfeIdentifierForPieceOfLand
+    bfeIdentifierForUnit
+    designation
+    district
+    floorIdentifier
+    id
+    municipalityCode
+    municipalityName
+    postalNumber
+    streetBuildingIdentifier
+    streetName
+    suiteIdentifier
+    supplementaryName
+    coordinates {
+      x
+      y
+    }
+    rent {
+      categoryOfRent
+      dateOfRentDetermination
+      declarationOfRent
+      grossArea
+      methodOfRentDetermination
+      rent
+    }
+  }
+}
+```
+
+Which could return:
+
+```JSON
+{
+  "data": {
+    "addresses": [
+      {
+        "bfeIdentifierForPieceOfLand": 7887348,
+        "bfeIdentifierForUnit": null,
+        "designation": "Korsbæk Ødevej 15, st. tv, 2450 København SV",
+        "district": "København SV",
+        "floorIdentifier": "st",
+        "id": "2671c48a-ed09-49e1-bae9-6843de5bf544",
+        "municipalityCode": "0101",
+        "municipalityName": "Københavns Kommune",
+        "postalNumber": 2450,
+        "streetBuildingIdentifier": "15",
+        "streetName": "Korsbæk Ødevej Gade",
+        "suiteIdentifier": "tv",
+        "supplementaryName": "",
+        "coordinates": {
+          "x": 12.534740447998047,
+          "y": 55.6505126953125
+        },
+        "rent": {
+          "categoryOfRent": "MONTHLY_RENT",
+          "dateOfRentDetermination": "2011-05-25T10:54:50.259+02:00",
+          "declarationOfRent": "TENANCY_SPECIFIC_RENT",
+          "grossArea": 86,
+          "methodOfRentDetermination": "BASED_ON_COMPARABLE_RENTS",
+          "rent": 16698
+        }
+      }
+    ]
+  }
+}
+```
+
 Filtering can be combined with pagination and sorting as well.
 
 # Sorting
