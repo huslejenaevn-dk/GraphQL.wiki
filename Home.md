@@ -11,13 +11,15 @@ The GraphQL API are available at:
 
 https://gql.huslejenaevn.dk
 
+The API key must be provided as a custom HTTP Header named `X-API-KEY`.
+
 For testing purposes you can use a GraphQL client such as:
 
 * https://eat.bananacakepop.com/
 * https://cloud.hasura.io/public/graphiql/
 * https://altairgraphql.dev/
 
-The API key must be provided as a custom HTTP Header named `X-API-KEY`.
+These are great tools for getting started with GraphQL API at huslejenaevn.dk.
 
 # Getting started
 For a generic introduction to querying data with GraphQL we recommend to read:
