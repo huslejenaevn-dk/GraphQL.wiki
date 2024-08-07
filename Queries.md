@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> All examples below are based on test data hence fictional and not related to real decisions made by municipal boards.
+> All examples below are based on fictional data and not related to real decisions made by municipal boards.
 
 # Authorisation
 In order to access GraphQL API on huslejenaevn.dk, an API key is required. The API key must be provided as a custom HTTP Header named `X-API-KEY` such as:
