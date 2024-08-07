@@ -19,7 +19,7 @@ For testing purposes you can use a GraphQL client such as:
 * https://cloud.hasura.io/public/graphiql/
 * https://altairgraphql.dev/
 
-These are great tools for getting started with GraphQL API at huslejenaevn.dk.
+These are great tools for getting started with GraphQL API for huslejenaevn.dk.
 
 # Getting started
 For a generic introduction to querying data with GraphQL we recommend to read:
