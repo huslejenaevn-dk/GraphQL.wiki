@@ -206,13 +206,104 @@ Which could return:
 ```
 
 # Sorting
+An example of a query for addresses where results should be sorted by `postalNumber` descendingly looks like this:
 
 ```GraphQL
-
+query {
+  addresses(order: { postalNumber: DESC }) {
+    bfeIdentifierForPieceOfLand
+    bfeIdentifierForUnit
+    designation
+    district
+    floorIdentifier
+    id
+    municipalityCode
+    municipalityName
+    postalNumber
+    streetBuildingIdentifier
+    streetName
+    suiteIdentifier
+    supplementaryName
+    coordinates {
+      x
+      y
+    }
+    rent {
+      categoryOfRent
+      dateOfRentDetermination
+      declarationOfRent
+      grossArea
+      methodOfRentDetermination
+      rent
+    }
+  }
+}
 ```
 
 Which could returns:
 
 ```JSON
-
+{
+  "data": {
+    "addresses": [
+      {
+        "bfeIdentifierForPieceOfLand": 5530065,
+        "bfeIdentifierForUnit": null,
+        "designation": "Korsbæk Ødevej 13, 1. th, 9990 Skagen",
+        "district": "Skagen",
+        "floorIdentifier": "1",
+        "id": "e9fb2c6f-6768-4ada-9d85-8a079b9ed536",
+        "municipalityCode": "0813",
+        "municipalityName": "Frederikshavn Kommune",
+        "postalNumber": 9990,
+        "streetBuildingIdentifier": "13",
+        "streetName": "Korsbæk Ødevej",
+        "suiteIdentifier": "th",
+        "supplementaryName": "",
+        "coordinates": {
+          "x": 10.593524932861328,
+          "y": 57.72214889526367
+        },
+        "rent": {
+          "categoryOfRent": "ANNUAL_RENT_PER_SQUARE_METERS",
+          "dateOfRentDetermination": "2008-11-21T10:56:00.978+01:00",
+          "declarationOfRent": "TENANCY_SPECIFIC_RENT",
+          "grossArea": 113,
+          "methodOfRentDetermination": "BASED_ON_COMPARABLE_RENTS",
+          "rent": 272
+        }
+      },
+      ...
+      {
+        "bfeIdentifierForPieceOfLand": 6033908,
+        "bfeIdentifierForUnit": null,
+        "designation": "Korsbæk Byvej 15, st. tv, 1050 København K",
+        "district": "København K",
+        "floorIdentifier": "st",
+        "id": "a74215d9-c31c-4923-ab7f-f7d2b0c6e4d0",
+        "municipalityCode": "0101",
+        "municipalityName": "Københavns Kommune",
+        "postalNumber": 1050,
+        "streetBuildingIdentifier": "15",
+        "streetName": "Korsbæk Byvej",
+        "suiteIdentifier": "tv",
+        "supplementaryName": "",
+        "coordinates": {
+          "x": 12.584808349609375,
+          "y": 55.679443359375
+        },
+        "rent": {
+          "categoryOfRent": "MONTHLY_RENT",
+          "dateOfRentDetermination": "2007-09-13T10:57:53.654+02:00",
+          "declarationOfRent": "TENANCY_SPECIFIC_RENT",
+          "grossArea": 116,
+          "methodOfRentDetermination": "BASED_ON_COMPARABLE_RENTS",
+          "rent": 16537
+        }
+      }
+    ]
+  }
+}
 ```
+
+Sorting can done ascending (ASC) and descending (DESC).
