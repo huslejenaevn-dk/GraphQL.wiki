@@ -1,3 +1,15 @@
+# Authorisation
+In order to access GraphQL API on huslejenaevn.dk, an API key is required. The API key must be provided as a custom HTTP Header named `X-API-KEY` such as:
+
+```
+X-API-KEY: a74b6864-aa0f-4ded-b626-f5cde4ba6759
+```
+
+> [!NOTE]
+> The above API key is not valid and just an example. Please contact [naevn@sbst.dk](mailto:naevn@sbst.dk) for obtaining a valid API key. You will need to provide contact information and your purpose of access to these resources.
+
+A valid API key authorise access to all resources on the GraphQL API endpoint, hence query object.
+
 # Query objects
 The GraphQL API endpoint exposes six query objects:
 
