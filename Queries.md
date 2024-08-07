@@ -43,11 +43,11 @@ It is highly recommended to use the paged query objects for addresses and decisi
 
 
 # Filtering
-A example of a query for addresses where `streetName `should be filtrered to: "Sundbyvester Plads":
+A example of a query for addresses where `streetName` should be filtrered to the fictional: "Korsbæk Ødevej":
 
 ```GraphQL
 query {
-  addresses(where: { streetName: { contains: "Sundbyvester Plads" } }) {
+  addresses(where: { streetName: { contains: "Korsbæk Ødevej" } }) {
     bfeIdentifierForPieceOfLand
     bfeIdentifierForUnit
     designation
@@ -77,5 +77,42 @@ query {
 }
 ```
 
+Which could return:
+
+```JSON
+{
+  "data": {
+    "addresses": [
+      {
+        "bfeIdentifierForPieceOfLand": 6012666,
+        "bfeIdentifierForUnit": null,
+        "designation": "Korsbæk Ødevej 15, st. tv, 2300 København S",
+        "district": "København S",
+        "floorIdentifier": "st",
+        "id": "39fdd618-7e0b-4df0-938c-6a10c2be1295",
+        "municipalityCode": "0101",
+        "postalNumber": 2300,
+        "streetBuildingIdentifier": "15",
+        "streetName": "Korsbæk Ødevej",
+        "suiteIdentifier": "tv",
+        "supplementaryName": "",
+        "rent": {
+          "categoryOfRent": "MONTHLY_RENT",
+          "dateOfRentDetermination": "2015-02-04T10:55:05.729+01:00",
+          "declarationOfRent": "TENANCY_SPECIFIC_RENT",
+          "grossArea": 109,
+          "methodOfRentDetermination": "BASED_ON_COMPARABLE_RENTS",
+          "rent": 10910
+        },
+        "coordinates": {
+          "x": 12.612525939941406,
+          "y": 55.645957946777344
+        },
+        "municipalityName": "Københavns Kommune"
+      }
+    ]
+  }
+}
+```
 
 # Sorting
