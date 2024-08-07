@@ -133,6 +133,8 @@ Which could returns:
 This is a very efficient way to traverse through large sets of data. Pagination can be combined with both filtering and sorting.
 
 # Filtering
+For both filtering and sorting data, GraphQL API for huslejenaevn.dk uses Input types in order to group a set of arguments together, and then be used as an argument to another field.
+
 An example of a query for addresses where `streetName` should be filtrered to the fictional: "Korsbæk Ødevej" looks like this:
 
 ```GraphQL
