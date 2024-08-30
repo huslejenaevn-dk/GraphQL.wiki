@@ -2,7 +2,7 @@
 The GraphQL API for huslejenaevn.dk is served over HTTPS via a single endpoint which expresses the full set of capabilities of the service. This makes it easy to use tools such as [GraphiQL](https://github.com/graphql/graphiql), [Strawberry Shake](https://chillicream.com/docs/strawberryshake) and others.
 
 # JSON
-The GraphQL API for huslejenaevn.dk respond using JSON and supports use of compression with `Accept-Encoding` HTTP header. Both Gzip and Brotli are supported such as:
+The GraphQL API for huslejenaevn.dk respond using JSON and supports use of compression with `Accept-Encoding` HTTP header. Both Gzip and Brotli are supported and we encourage clients to send the header:
 
 ```
 Accept-Encoding: br, gzip
