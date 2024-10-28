@@ -1,6 +1,3 @@
-> [!IMPORTANT]
-> The new huslejenaevn.dk, including GraphQL API, will be released in late 2024 and will only then be accessible for external parties.
-
 # Huslejenaevn.dk and GraphQL API
 
 Huslejenaevn.dk uses [GraphQL](https://graphql.org/) as a query language for the API exposing resources in regards to published decisions (da: _offentliggjorte afgørelser_) made by the Rent boards (da: _huslejenævn_) and Resident complaints boards (_beboerklagenævn_) in the municipalities of Denmark.
