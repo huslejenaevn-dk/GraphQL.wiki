@@ -18,26 +18,31 @@ The GraphQL API endpoint exposes six query objects:
 
 | Object  | Description |
 | ------------- | ------------- |
+| publications | Information about specific publications made by municipal boards. |
 | addresses  | Information about specific addresses where decisions have been made about level of rents. |
 | decisions  | Information about specific decisions made by municipal boards. |
+| pagedPublications | Paged object about publications to improve performance when querying data. |
 | pagedAddresses | Paged object about addresses to improve performance when querying data. |
 | pagedDecisions | Paged object about decisions to improve performance when querying data.  |
 | laws | Information about specific laws which are applicable for decisions made by municipal boards. |
 | municipalities | Information about specific municipalities of Denmark. |
 
-It is highly recommended to use the paged query objects for addresses and decisions to improve performance and limit size of responses (payload).
+It is highly recommended to use the paged query objects to improve performance and limit size of responses (payload).
+
+## Publications
+`publications` and `pagedPublications` provides information about addresses with ongoing or completed disputes or preliminary assessments submitted to Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark. Information about any specific decision made are not available - such correlation are not allowed hence by design.
 
 ## Addresses
-`addresses` and `pagedAddresses` provides information about addresses and their rent level (da: huslejeniveau) where decisions have been made by the Rent boards (da: huslejenævn) and Resident complaints boards (beboerklagenævn) in the municipalities of Denmark in accordance to level of rent. Level of rent for multiple addresses can be based on the same decision. Information about the specific decision are not available - such correlation are not allowed hence by design.
+`addresses` and `pagedAddresses` provides information about addresses and their rent level (da: huslejeniveau) where decisions have been made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark in accordance to level of rent. Level of rent for multiple addresses can be based on the same decision. Information about the specific decision are not available - such correlation are not allowed hence by design.
 
 ## Decisions
-`decisions` and `pagedDecisions` provides information about decisions (da: afgørelser) made by the Rent boards (da: huslejenævn) and Resident complaints boards (beboerklagenævn) in the municipalities of Denmark. A Decision can be based on multiple addresses. Information about addresses are not available - such correlation are not allowed hence by design.
+`decisions` and `pagedDecisions` provides information about decisions (da: afgørelser) made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark. A Decision can be based on multiple addresses. Information about addresses are not available - such correlation are not allowed hence by design.
 
 ## Laws
 `laws` provide information about laws (da: lovgivning) which are applicable for decisions made by municipal boards. Several laws are applicable as statutory basis (da: lovhjemmel) when municipal boards make formal decisions. Decisions are referenced to these laws.
 
 ## Municipalities
-`municipalities` provides information about municipalities of Denmark. Decisions are made by the Rent boards (da: huslejenævn) and Resident complaints boards (beboerklagenævn) boards in the municipalities of Denmark.
+`municipalities` provides information about municipalities of Denmark. Decisions are made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) boards in the municipalities of Denmark.
 
 # Pagination
 Pagination solves the problem of having very large sets of data passed once by giving the client the ability to fetch a set in smaller chunks.
