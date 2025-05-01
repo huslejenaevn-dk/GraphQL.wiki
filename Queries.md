@@ -38,6 +38,10 @@ It is highly recommended to use the paged query objects to improve performance a
 ## Decisions
 `decisions` and `pagedDecisions` provides information about decisions (da: afgørelser) made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark. A Decision can be based on multiple addresses. Information about addresses are not available - such correlation are not allowed hence by design.
 
+A decision can contain a reference to a decision document which must be fetched separately. The decision document is in the format of Portable Document Format (PDF).
+
+Read more about fetching decisions documents on the [Documents](https://github.com/huslejenaevn-dk/GraphQL/wiki/Documents) pages.
+
 ## Laws
 `laws` provide information about laws (da: lovgivning) which are applicable for decisions made by municipal boards. Several laws are applicable as statutory basis (da: lovhjemmel) when municipal boards make formal decisions. Decisions are referenced to these laws.
 
