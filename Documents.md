@@ -2,7 +2,7 @@
 > All examples below are based on fictional data and not related to real decisions made by municipal boards.
 
 # Decisions
-`decisions` and `pagedDecisions` can contain a reference to a decision document which must be fetched separately. The decision document is in the format of Portable Document Format (PDF).
+`decisions` and `pagedDecisions` query objects can contain a reference to a decision document which must be fetched separately. The decision document is in the format of Portable Document Format (PDF). Read more about query objects on the [[Queries|Queries]] page.
 
 The field is named: `decisionDocumentId` and contains a GUID. This GUID must be used to fetch the document on the following URL:
 
