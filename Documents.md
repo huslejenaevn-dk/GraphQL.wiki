@@ -11,3 +11,5 @@ https://gql.huslejenaevn.dk/api/decisiondocument/{decisionDocumentId}
 Such as:
 
 https://gql.huslejenaevn.dk/api/decisiondocument/e4e26f13-ca34-4c08-8169-1f17e0430742
+
+An API key must be provided as a custom HTTP Header named X-API-KEY to fetch document.
