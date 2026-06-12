@@ -14,7 +14,7 @@ X-API-KEY: a74b6864-aa0f-4ded-b626-f5cde4ba6759
 A valid API key authorise access to all resources on the GraphQL API endpoint, hence all query objects.
 
 # Query objects
-The GraphQL API endpoint exposes six query objects:
+The GraphQL API endpoint exposes several query objects:
 
 | Object  | Description |
 | ------------- | ------------- |
@@ -25,6 +25,7 @@ The GraphQL API endpoint exposes six query objects:
 | pagedAddresses | Paged object about addresses to improve performance when querying data. |
 | pagedDecisions | Paged object about decisions to improve performance when querying data.  |
 | laws | Information about specific laws which are applicable for decisions made by municipal boards. |
+| subjects | Information about specific subjects which are applicable for decisions made by municipal boards. |
 | municipalities | Information about specific municipalities of Denmark. |
 
 It is highly recommended to use the paged query objects to improve performance and limit size of responses (payload).
@@ -44,6 +45,9 @@ Read more about fetching decisions documents on the [Documents](https://github.c
 
 ## Laws
 `laws` provide information about laws (da: lovgivning) which are applicable for decisions made by municipal boards. Several laws are applicable as statutory basis (da: lovhjemmel) when municipal boards make formal decisions. Decisions are referenced to these laws.
+
+## Subjects
+`subjects` provide information about subjects (da: KL Emnesystematik (KLE)), which are applicable for decisions made by municipal boards. Subjects are deferred by the statutory basis hence laws.
 
 ## Municipalities
 `municipalities` provides information about municipalities of Denmark. Decisions are made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) boards in the municipalities of Denmark.
