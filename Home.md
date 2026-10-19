@@ -12,7 +12,7 @@ The API key must be provided as a custom HTTP Header named `X-API-KEY`.
 
 For testing purposes you can use a GraphQL client such as:
 
-* https://eat.bananacakepop.com/
+* https://nitro.chillicream.com/
 * https://cloud.hasura.io/public/graphiql/
 * https://altairgraphql.dev/
 

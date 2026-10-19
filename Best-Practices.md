@@ -12,7 +12,7 @@ Accept-Encoding: br, gzip
 The GraphQL API for huslejenaevn.dk is not versioned and only returns the data that is explicitly requested, so new capabilities can be added via new types and new fields on those types without creating a breaking change.
 
 # Nullability
-The GraphQL API for huslejenaevn.dk applies that every field is nullable by default.
+Most fields in the GraphQL API for huslejenaevn.dk are nullable, and clients should be prepared to receive `null` for any field which is not marked as non-nullable in the schema. Identifiers such as `id` (`UUID!`) and enum fields such as `caseStatus` and `categoryOfRent` are non-nullable. Enum fields return `NOT_SET` when no value has been registered.
 
 # Pagination
-The GraphQL API for huslejenaevn.dk exposes specific query object used for paging based on the Connection Pattern. See [[Queries]].
+The GraphQL API for huslejenaevn.dk exposes specific query objects used for offset-based paging with the arguments `skip` and `take`. See [[Queries]].

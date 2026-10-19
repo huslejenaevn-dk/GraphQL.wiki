@@ -11,7 +11,7 @@ X-API-KEY: a74b6864-aa0f-4ded-b626-f5cde4ba6759
 > [!NOTE]
 > The above API key is not valid and just an example. Please contact [naevn@sbst.dk](mailto:naevn@sbst.dk) for obtaining a valid API key. You will need to provide contact information and your purpose of access to these resources.
 
-A valid API key authorise access to all resources on the GraphQL API endpoint, hence all query objects.
+A valid API key authorise access to all resources on the GraphQL API endpoint, hence all query objects. The API key must be active and granted access to open data. An API key can be restricted to requests from a specific origin, in which case requests with any other `Origin` header are rejected.
 
 # Query objects
 The GraphQL API endpoint exposes several query objects:
@@ -34,7 +34,9 @@ It is highly recommended to use the paged query objects to improve performance a
 `publications` and `pagedPublications` provides information about addresses with ongoing or completed disputes or preliminary assessments submitted to Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark. Information about any specific decision made are not available - such correlation are not allowed hence by design.
 
 ## Addresses
-`addresses` and `pagedAddresses` provides information about addresses and their rent level (da: huslejeniveau) where decisions have been made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark in accordance to level of rent. Level of rent for multiple addresses can be based on the same decision. Information about the specific decision are not available - such correlation are not allowed hence by design.
+`addresses` and `pagedAddresses` provides information about addresses and their rent level (da: huslejeniveau) where decisions have been made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark in accordance to level of rent. Level of rent for multiple addresses can be based on the same decision.
+
+Each address contains a `rent` object with the level of rent, including `rentAmountMonthly`, `rentAmountAnnualPerSquareMeter` and whether the tenancy is `furnished`, and a `decision` object with the date of the decision (`dateOfDecision`), the statutory basis (`statutories`) and, when approved for publication, the decision text (`text`) or a reference to the decision document (`decisionDocumentId`). Identifiers of the decision, such as the serial number used in `decisions`, are not available.
 
 ## Decisions
 `decisions` and `pagedDecisions` provides information about decisions (da: afgørelser) made by the Rent boards (da: huslejenævn) and Resident complaints boards (da: beboerklagenævn) in the municipalities of Denmark. A Decision can be based on multiple addresses. Information about addresses are not available - such correlation are not allowed hence by design.
@@ -55,9 +57,9 @@ Read more about fetching decisions documents on the [Documents](https://github.c
 # Pagination
 Pagination solves the problem of having very large sets of data passed once by giving the client the ability to fetch a set in smaller chunks.
 
-GraphQL API on huslejenaevn.dk uses the Connection Pattern to solve this. Connections are a standardized way to expose pagination to clients.
+GraphQL API on huslejenaevn.dk uses offset-based paging to solve this. The paged query objects accept the arguments `skip` (number of items to skip) and `take` (number of items to return), and return the items in `items` together with `pageInfo` and `totalCount`. If `take` is not provided, 10 items are returned. At most 50 items can be taken per request.
 
-Addresses and Decisions are provided in paged query objects named `pagedAddresses` and `pagedDecisions`. An example of a query of paged adresses skipping the first 15 and taking only 1 address looks like this:
+Publications, Addresses and Decisions are provided in paged query objects named `pagedPublications`, `pagedAddresses` and `pagedDecisions`. An example of a query of paged adresses skipping the first 15 and taking only 1 address looks like this:
 
 ```GraphQL
 query {
